@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "emotion-mm"
+version = "0.2.0"
+description = "Speech + text emotion recognition on IEMOCAP (BiLSTM encoders, attention pooling, B-MM and GMU fusion) with leave-one-session-out evaluation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Jay Sharma" }]
+dependencies = [
+    "torch>=2.2",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scikit-learn>=1.4",
+]
+
+[project.optional-dependencies]
+# Feature extraction (openSMILE LLDs + frozen BERT embeddings). Not needed for training on cached features.
+features = ["opensmile>=2.5", "transformers>=4.28", "contractions>=0.1.73"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+extend-exclude = ["notebooks_original"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
