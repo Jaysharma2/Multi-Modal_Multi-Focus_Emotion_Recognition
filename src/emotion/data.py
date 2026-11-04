@@ -37,6 +37,8 @@ METADATA_COLUMNS = (
 )
 
 # e.g. Ses01F_impro01_F000, Ses01F_script02_1_M013, Ses05M_script01_1b_F003
+# e.g. "[6.2901 - 8.2357]\tSes01F_impro01_F000\tneu\t[2.5000, 2.5000, 2.5000]" (tab- or space-separated)
+_EMO_LINE_RE = re.compile(r"^\[[^\]]*\]\s+(?P<utt>Ses\w+)\s+(?P<label>[a-z]{3})\s+\[")
 _UTT_RE = re.compile(r"^Ses(?P<session>\d{2})(?P<dialog_gender>[FM])_(?P<dialog_rest>.+)_(?P<gender>[FM])\w+$")
 
 
@@ -84,11 +86,9 @@ def read_emo_evaluation(path: str | Path) -> dict[str, str]:
     """Categorical (majority) labels from an official ``dialog/EmoEvaluation/<dialog>.txt`` file."""
     labels: dict[str, str] = {}
     for line in Path(path).read_text(errors="replace").splitlines():
-        if not line.startswith("["):
-            continue
-        parts = line.strip().split("\t")
-        if len(parts) >= 3:
-            labels[parts[1].strip()] = parts[2].strip()
+        match = _EMO_LINE_RE.match(line.strip())
+        if match:
+            labels[match.group("utt")] = match.group("label")
     return labels
 
 

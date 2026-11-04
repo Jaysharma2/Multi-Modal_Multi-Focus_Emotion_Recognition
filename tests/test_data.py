@@ -104,7 +104,7 @@ def _fake_release(root):
         "C-E2:\tNeutral;\t()",
         "[10.0100 - 11.3925]\tSes01F_impro01_M000\texc\t[3.0000, 3.0000, 3.0000]",
         "[12.0 - 13.0]\tSes01F_impro01_F001\tfru\t[2.0, 3.5, 3.5]",
-        "[14.0 - 15.0]\tSes01F_impro01_M001\tang\t[2.0, 3.5, 3.5]",
+        "[14.0 - 15.0]  Ses01F_impro01_M001  ang  [2.0, 3.5, 3.5]",  # space-separated variant
     ]
     (emo / "Ses01F_impro01.txt").write_text("\n".join(lines) + "\n")
     fa = root / "Session1" / "sentences" / "ForcedAlignment" / "Ses01F_impro01"

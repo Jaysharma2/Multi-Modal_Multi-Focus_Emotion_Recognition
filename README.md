@@ -123,7 +123,8 @@ python -m emotion.evaluate --run-dir runs/mmmla_loso
 Useful options: `--pooling {final,mean,attention}` (unimodal models), `--val-mode speaker` (validate on one speaker
 instead of a whole session), `--class-weighted` (inverse-frequency class-weighted cross-entropy), `--select-metric`,
 `--patience`, `--epochs`/`--pretrain-epochs`, `--save-checkpoints` (state dicts), `--protocol random` (the notebooks'
-random split, for comparison only), `--labels-csv iemocap_full_dataset.csv` (use the label table of the notebooks).
+random split, for comparison only; it reproduces their split indices only when the metadata rows are in the notebooks'
+order, i.e. built with `--labels-csv iemocap_full_dataset.csv`, the label table the notebooks used).
 
 ### Quick check without IEMOCAP (synthetic data)
 
