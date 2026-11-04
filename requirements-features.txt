@@ -1,0 +1,5 @@
+# Feature extraction (python -m emotion.features): openSMILE LLDs + frozen-BERT embeddings.
+-r requirements.txt
+opensmile>=2.5,<3          # tested 2.6.0 (ComParE_2016 LLDs; synthetic WAVs only, IEMOCAP not available here)
+transformers>=4.28,<6      # tested 5.22.1 with a tiny random BERT (no download); notebooks used 4.28.1
+contractions>=0.1.73,<0.2  # tested 0.1.73 (same version as the notebooks)

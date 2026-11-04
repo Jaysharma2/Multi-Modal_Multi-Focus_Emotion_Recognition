@@ -1,6 +1,7 @@
-pandas
-numpy
-IPython
-opensmile
-torch
-scikit-learn
+# Core dependencies: training / evaluation on cached features (python -m emotion.train, python -m emotion.evaluate).
+# Exact versions used for the tests in this repository: see requirements-tested.txt.
+# CPU-only PyTorch: pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2,<3
+numpy>=1.26,<3
+pandas>=2.1,<4
+scikit-learn>=1.4,<2

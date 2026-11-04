@@ -1,0 +1,17 @@
+# Environment for the ORIGINAL notebooks in notebooks_original/ (kept unchanged).
+# NOT VERIFIED: these notebooks were not re-run during the refactor (IEMOCAP is not redistributable).
+# "observed" = version printed in the notebooks' own saved pip output; everything else is a bound, not a record.
+transformers==4.28.1       # observed: 2_UnimodalClassifiers cell 37, 3_MMClassifiers cell 28
+tokenizers==0.13.3         # observed: 3_MMClassifiers cell 28 (dependency of transformers 4.28.1)
+contractions==0.1.73       # observed: 2_UnimodalClassifiers cell 37
+moviepy==1.0.3             # observed: 4_Analysis cell 29
+opensmile>=2.4,<3
+torch>=1.13,<2.6           # notebooks call torch.load() on whole pickled modules (weights_only default changed in 2.6)
+torchaudio>=0.13,<2.6
+librosa>=0.9,<0.11
+pandas>=1.5,<3
+numpy>=1.22,<2
+scikit-learn>=1.0,<2
+matplotlib>=3.5,<4
+ipython>=8,<9
+tqdm>=4.65,<5

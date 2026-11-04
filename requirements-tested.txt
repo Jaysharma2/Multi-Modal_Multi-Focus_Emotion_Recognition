@@ -1,0 +1,12 @@
+# Exact versions installed in the environment where the tests and smoke runs were executed
+# (Python 3.14.4, CPU-only torch wheel, Linux/WSL2). Produced from 'pip freeze' (direct dependencies only).
+contractions==0.1.73
+numpy==2.5.4
+opensmile==2.6.0
+pandas==3.1.0
+pytest==9.2.0
+ruff==0.17.3
+scikit-learn==1.9.1
+tokenizers==0.23.3
+torch==2.15.0+cpu
+transformers==5.22.1
