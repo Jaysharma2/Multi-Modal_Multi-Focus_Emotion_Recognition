@@ -1,0 +1,30 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python caches / tooling
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Data (IEMOCAP cannot be redistributed) and derived artefacts
+/IEMOCAP/
+/IEMOCAP_full_release/
+/data/
+*.pickle
+*.pkl
+*.npz
+*.npy
+/cache/
+/features/
+/runs/
+/outputs/
+
+# Model checkpoints
+*.pt
+*.pth
