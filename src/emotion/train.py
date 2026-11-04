@@ -391,12 +391,15 @@ def _parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--class-weighted", action="store_true", help="inverse-frequency class-weighted cross-entropy")
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     p.add_argument("--save-checkpoints", action="store_true", help="save each fold's selected model (state_dict)")
+    p.add_argument("--num-threads", type=int, default=0, help="torch CPU threads (0 = PyTorch default)")
     return p.parse_args(argv)
 
 
 def main(argv=None) -> int:
     args = _parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", stream=sys.stdout)
+    if args.num_threads > 0:
+        torch.set_num_threads(args.num_threads)
     cfg = TrainConfig(
         model=args.model,
         pooling=args.pooling,

@@ -2,10 +2,12 @@
 
 Numbers obtained on it say nothing about emotion recognition; they only show that the pipeline runs::
 
-    python -m emotion.synthetic --out /tmp/emo_synth
-    python -m emotion.train --metadata /tmp/emo_synth/metadata.csv --acoustic /tmp/emo_synth/acoustic \\
-        --lexical /tmp/emo_synth/lexical --model mmmla --protocol loso --epochs 2 --pretrain-epochs 2 \\
-        --hidden-dim 16 --attention-dim 8 --gmu-dim 8 --batch-size 8 --out /tmp/emo_synth/run
+    python -m emotion.synthetic --out runs/synthetic_data
+    python -m emotion.train --metadata runs/synthetic_data/metadata.csv --acoustic runs/synthetic_data/acoustic \\
+        --lexical runs/synthetic_data/lexical --model mmmla --protocol loso --epochs 2 --pretrain-epochs 2 \\
+        --hidden-dim 16 --attention-dim 8 --gmu-dim 8 --batch-size 8 --lr 5e-3 --num-threads 1 \\
+        --out runs/synthetic_mmmla
+    python -m emotion.evaluate --run-dir runs/synthetic_mmmla
 """
 
 from __future__ import annotations
